@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>All Tools Hub</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
+<!-- PDF VIEWER (PDF → TEXT / PAGE READ) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+
+<!-- CREATE / EXPORT PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<!-- OCR FOR IMAGE → TEXT -->
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+<!-- ADVANCED PDF EDITING (MERGE / SPLIT / ROTATE / WATERMARK) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+
+<!-- XLSX LIBRARY FOR PDF → EXCEL -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f4f4;
+margin:0;
+}
+
+/* HEADER */
+
+header{
+background:#222;
+color:white;
+padding:15px;
+text-align:center;
+font-size:22px;
+}
+
+/* TOOL BUTTON MENU */
+
+.menu{
+background:#333;
+padding:10px;
+text-align:center;
+position:sticky;
+top:0;
+}
+
+.menu button{
+padding:10px 15px;
+margin:5px;
+background:#007bff;
+border:none;
+color:white;
+cursor:pointer;
+}
+
+/* TOOL AREA */
+
+.container{
+width:90%;
+margin:auto;
+padding:20px;
+}
+
+.tool{
+display:none;
+background:white;
+padding:20px;
+border-radius:6px;
+box-shadow:0 0 5px #ccc;
+}
+
+textarea{
+width:100%;
+height:120px;
+}
+
+input{
+padding:5px;
+margin:5px;
+}
+
+/* Calculator Container */
+#calculator {
+  width: 260px;
+  margin: 50px auto;
+  padding: 20px;
+  background-color: #1e1e1e;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  font-family: 'Arial', sans-serif;
+  color: #fff;
+}
+
+/* Calculator Title */
+#calculator h3 {
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 22px;
+  color: #ffcc00;
+}
+
+/* Input Field */
+#calc {
+  width: 100%;
+  height: 50px;
+  font-size: 24px;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  text-align: right;
+  margin-bottom: 15px;
+  background-color: #2e2e2e;
+  color: #fff;
+}
+
+/* Buttons Container */
+#calculator div {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+/* Buttons Styling */
+#calculator button {
+  height: 50px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  background-color: #3a3a3a;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+#calculator button:hover {
+  background-color: #ffcc00;
+  color: #1e1e1e;
+  transform: scale(1.05);
+}
+
+/* Result Display */
+#calcResult {
+  margin-top: 15px;
+  font-size: 20px;
+  text-align: right;
+  min-height: 25px;
+  color: #00ff99;
+}
+
+/* Special Buttons Styling (Optional) */
+button[onclick*="clearCalc"] {
+  background-color: #ff4d4d;
+}
+
+button[onclick*="clearCalc"]:hover {
+  background-color: #ff1a1a;
+  color: #fff;
+}
+
+button[onclick*="memoryStore"], 
+button[onclick*="memorySubtract"],
+button[onclick*="memoryRecall"], 
+button[onclick*="memoryClear"] {
+  background-color: #6666ff;
+}
+
+button[onclick*="memoryStore"]:hover,
+button[onclick*="memorySubtract"]:hover,
+button[onclick*="memoryRecall"]:hover,
+button[onclick*="memoryClear"]:hover {
+  background-color: #3333ff;
+}
+
+/* Unit Converter Styling */
+#unitConverter input, #unitConverter select {
+  padding: 8px;
+  margin: 5px 0;
+  width: calc(50% - 12px);
+}
+
+#unitConverter button {
+  padding: 10px 15px;
+  margin-top: 10px;
+  background-color: #007bff;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+#unitConverter button:hover {
+  background-color: #0056b3;
+}
+
+#conversionResult {
+  margin-top: 15px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #007bff;
+}
+
+/* AREA CALCULATOR */
+
+.areaCard{
+max-width:400px;
+margin:auto;
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,0.15);
+text-align:center;
+}
+
+.areaCard h3{
+margin-bottom:15px;
+color:#333;
+}
+
+.areaCard select,
+.areaCard input{
+width:90%;
+padding:10px;
+margin:8px 0;
+border-radius:6px;
+border:1px solid #ccc;
+font-size:16px;
+}
+
+.areaCard button{
+padding:10px 18px;
+background:#007bff;
+border:none;
+color:white;
+border-radius:6px;
+cursor:pointer;
+font-size:16px;
+margin-top:10px;
+}
+
+.areaCard button:hover{
+background:#0056b3;
+}
+
+#areaResult{
+margin-top:15px;
+font-size:18px;
+font-weight:bold;
+color:#007bff;
+}
+.rentCard{
+
+max-width:600px;
+margin:auto;
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 5px 20px rgba(0,0,0,0.15);
+
+}
+
+.rentCard input,
+.rentCard select{
+
+width:100%;
+padding:10px;
+margin:8px 0;
+border-radius:6px;
+border:1px solid #ccc;
+
+}
+
+.tabs{
+
+display:flex;
+gap:10px;
+margin-bottom:15px;
+
+}
+
+.tabs button{
+
+flex:1;
+padding:10px;
+background:#007bff;
+color:white;
+border:none;
+cursor:pointer;
+border-radius:6px;
+
+}
+
+.tabContent{
+
+display:none;
+
+}
+
+#rentResult,#devResult{
+
+margin-top:15px;
+font-weight:bold;
+color:#007bff;
+
+}
+.pdfSection{
+display:none;
+margin-top:20px;
+background:#fff;
+padding:15px;
+border-radius:8px;
+box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+#pdfTools button{
+margin:5px;
+padding:8px 12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+Multi Utility Tools Website
+</header>
+
+<!-- BUTTON MENU -->
+
+<div class="menu">
+
+<button onclick="openTool('jpg')">JPG → PDF</button>
+
+<button onclick="openTool('ocr')">Image → Text</button>
+
+<button onclick="openTool('pdf')">PDF → Text</button>
+
+<button onclick="openTool('pdfTools')">PDF Toolkit</button>
+
+<button onclick="openTool('krutidev')">KrutiDev Converter</button>
+
+<button onclick="openTool('calculator')">Calculator</button>
+
+<button onclick="openTool('feet')">Feet → Meter</button>
+
+<button onclick="openTool('landArea')">Land Area</button>
+
+<button onclick="openTool('propertyTax')">Property Tax</button>
+
+<button onclick="openTool('typing')">Typing Practice</button>
+
+</div>
+
+<div class="container">
+
+<!-- JPG TO PDF -->
+
+<div id="jpg" class="tool">
+
+<h3>JPG to PDF</h3>
+
+<input type="file" id="jpgFile">
+
+<button onclick="jpgToPdf()">Convert</button>
+
+</div>
+
+<!-- OCR -->
+
+<div id="ocr" class="tool">
+
+<h3>Image to Text OCR</h3>
+
+<input type="file" id="imgText">
+
+<button onclick="extractText()">Extract</button>
+
+<p id="ocrResult"></p>
+
+</div>
+
+<!-- PDF TEXT -->
+
+<div id="pdf" class="tool">
+
+<h3>PDF to Text</h3>
+
+<input type="file" id="pdfText">
+
+<button onclick="pdfToText()">Extract</button>
+
+<p id="pdfResult"></p>
+
+</div>
+<div id="pdfTools" class="tool">
+
+<h2>PDF Toolkit</h2>
+
+<button onclick="showPDFTool('compress')">Reduce PDF</button>
+<button onclick="showPDFTool('merge')">Merge PDF</button>
+<button onclick="showPDFTool('split')">Split PDF</button>
+<button onclick="showPDFTool('rotate')">Rotate PDF</button>
+<button onclick="showPDFTool('watermark')">Add Watermark</button>
+<button onclick="showPDFTool('pdfword')">PDF → Word</button>
+<button onclick="showPDFTool('pdfexcel')">PDF → Excel</button>
+
+
+<div id="compress" class="pdfSection">
+
+<h3>Reduce PDF Size</h3>
+
+<input type="file" id="compressFile">
+
+<select id="compressLevel">
+<option value="0.9">Low Compression (Best Quality)</option>
+<option value="0.7">Medium Compression</option>
+<option value="0.5">High Compression</option>
+</select>
+
+<button onclick="compressPDF()">Compress PDF</button>
+
+</div>
+
+
+<div id="merge" class="pdfSection">
+
+<h3>Merge PDF</h3>
+
+<input type="file" id="mergeFiles" multiple>
+
+<button onclick="mergePDF()">Merge</button>
+
+</div>
+
+
+<div id="split" class="pdfSection">
+
+<h3>Split PDF</h3>
+
+<input type="file" id="splitFile">
+
+<input type="number" id="splitPage" placeholder="Page number to split">
+
+<button onclick="splitPDF()">Split</button>
+
+</div>
+
+
+<div id="rotate" class="pdfSection">
+
+<h3>Rotate PDF</h3>
+
+<input type="file" id="rotateFile">
+
+<select id="rotateAngle">
+<option value="90">90°</option>
+<option value="180">180°</option>
+<option value="270">270°</option>
+</select>
+
+<button onclick="rotatePDF()">Rotate</button>
+
+</div>
+
+
+<div id="watermark" class="pdfSection">
+
+<h3>Add Watermark</h3>
+
+<input type="file" id="watermarkFile">
+
+<input type="text" id="watermarkText" placeholder="Watermark Text">
+
+<button onclick="addWatermark()">Apply</button>
+
+</div>
+
+
+<div id="pdfword" class="pdfSection">
+
+<h3>PDF → Word</h3>
+
+<input type="file" id="pdfWordFile">
+
+<button onclick="pdfToWord()">Convert</button>
+
+<p id="wordOutput"></p>
+
+</div>
+
+
+<div id="pdfexcel" class="pdfSection">
+
+<h3>PDF → Excel</h3>
+
+<input type="file" id="pdfExcelFile">
+
+<button onclick="pdfToExcel()">Convert</button>
+
+<p id="excelOutput"></p>
+
+</div>
+
+</div>
+<!-- KRUTIDEV PRO CONVERTER -->
+
+<div id="krutidev" class="tool">
+
+<h2>KrutiDev ↔ Unicode PRO + Hindi Typing</h2>
+
+<p style="color:#555;">
+Type in ANY box:
+<br>✔ English → Hindi typing (phonetic)
+<br>✔ KrutiDev → Unicode auto convert
+<br>✔ Unicode → KrutiDev auto convert
+</p>
+
+<div style="display:flex; gap:20px; flex-wrap:wrap;">
+
+<!-- KRUTIDEV -->
+<div style="flex:1;">
+<h4>KrutiDev (Type Here)</h4>
+<textarea id="krutidevBox" placeholder="Type KrutiDev OR Hindi OR English..."></textarea>
+<button onclick="clearAll()">Clear</button>
+</div>
+
+<!-- UNICODE -->
+<div style="flex:1;">
+<h4>Unicode Hindi (Auto + Typing)</h4>
+<textarea id="unicodeBox" placeholder="Type Hindi OR English (l → ल)..."></textarea>
+<button onclick="copyUnicode()">Copy</button>
+</div>
+
+</div>
+
+</div>
+
+<!-- CALCULATOR -->
+
+<div id="calculator" class="tool">
+  <h3>Advanced Calculator</h3>
+  <input type="text" id="calc" placeholder="0" readonly>
+
+  <div style="margin-top:10px;">
+    <!-- Numbers and Basic Operators -->
+    <button onclick="appendValue('7')">7</button>
+    <button onclick="appendValue('8')">8</button>
+    <button onclick="appendValue('9')">9</button>
+    <button onclick="appendValue('/')">÷</button><br>
+
+    <button onclick="appendValue('4')">4</button>
+    <button onclick="appendValue('5')">5</button>
+    <button onclick="appendValue('6')">6</button>
+    <button onclick="appendValue('*')">×</button><br>
+
+    <button onclick="appendValue('1')">1</button>
+    <button onclick="appendValue('2')">2</button>
+    <button onclick="appendValue('3')">3</button>
+    <button onclick="appendValue('-')">−</button><br>
+
+    <button onclick="appendValue('0')">0</button>
+    <button onclick="appendValue('.')">.</button>
+    <button onclick="calculate()">=</button>
+    <button onclick="appendValue('+')">+</button><br>
+
+    <!-- Advanced Functions -->
+    <button onclick="percent()">%</button>
+    <button onclick="sqrt()">√</button>
+    <button onclick="power()">x²</button>
+    <button onclick="clearCalc()">C</button><br>
+
+    <!-- Memory Functions -->
+    <button onclick="memoryStore()">M+</button>
+    <button onclick="memorySubtract()">M−</button>
+    <button onclick="memoryRecall()">MR</button>
+    <button onclick="memoryClear()">MC</button>
+  </div>
+
+  <p id="calcResult"></p>
+</div>
+
+<!-- UNIT CONVERTER -->
+<div id="feet" class="tool">
+
+<h3>Advanced Feet / Meter Converter</h3>
+
+<input type="number" id="feetInput" placeholder="Feet">
+
+<input type="number" id="inchInput" placeholder="Inches">
+
+<button onclick="convertLength()">Convert</button>
+
+<br><br>
+
+<input type="number" id="meterInput" placeholder="Meter">
+
+<button onclick="meterToFeet()">Meter → Feet</button>
+
+<h4>Results</h4>
+
+<p id="lengthResult"></p>
+
+<button onclick="copyLength()">Copy Result</button>
+
+</div>
+
+<!-- AREA -->
+<!-- LAND AREA CALCULATOR -->
+
+<div id="landArea" class="tool">
+
+<div class="areaCard">
+
+<h3>Land Area Calculator</h3>
+
+<input type="number" id="landLength" placeholder="Enter Length">
+
+<select id="landLengthUnit">
+<option value="ft">Feet</option>
+<option value="m">Meter</option>
+<option value="cm">Centimeter</option>
+</select>
+
+<input type="number" id="landWidth" placeholder="Enter Breadth">
+
+<select id="landWidthUnit">
+<option value="ft">Feet</option>
+<option value="m">Meter</option>
+<option value="cm">Centimeter</option>
+</select>
+
+<button onclick="calculateLandArea()">Calculate Land Area</button>
+
+<div id="landResult"></div>
+
+</div>
+
+</div>
+
+<!-- INTEREST -->
+
+<!-- PROPERTY TAX CALCULATOR -->
+
+<div id="propertyTax" class="tool">
+
+<div class="areaCard">
+
+<h3>Haryana ULB Property Tax Calculator</h3>
+
+<label>Property Type</label>
+<select id="propertyTypeTax">
+<option value="residential">Residential</option>
+<option value="commercial">Commercial</option>
+<option value="vacant">Vacant Land</option>
+</select>
+
+<label>Area</label>
+<input type="number" id="areaInput" placeholder="Enter Area">
+
+<select id="areaUnitTax">
+<option value="sqyd">Square Yard</option>
+<option value="sqft">Square Feet</option>
+</select>
+
+<label>Usage</label>
+<select id="usageType">
+<option value="self">Self-Occupied</option>
+<option value="rented">Rented</option>
+</select>
+
+<label>Floor Type (Commercial Only)</label>
+<select id="floorType">
+<option value="ground">Ground Floor</option>
+<option value="upper">Upper Floor</option>
+<option value="office">Office</option>
+</select>
+
+<label>Vacant Land Type</label>
+<select id="vacantType">
+<option value="res">Residential Land</option>
+<option value="com">Commercial Land</option>
+</select>
+
+<label>Rebate (%)</label>
+<input type="number" id="rebate" placeholder="e.g. 10">
+
+<label>Penalty (%)</label>
+<input type="number" id="penalty" placeholder="e.g. 5">
+
+<button onclick="calculatePropertyTax()">Calculate Tax</button>
+
+<div id="taxResult"></div>
+
+</div>
+
+</div>
+<button onclick="window.print()">Print / Save PDF</button>
+
+</div>
+
+</div>
+
+<!-- TYPING -->
+
+<div id="typing" class="tool">
+
+<h3>Typing Practice</h3>
+
+<p id="sentence">The quick brown fox jumps over the lazy dog</p>
+
+<textarea id="typingBox"></textarea>
+
+<button onclick="checkTyping()">Check</button>
+
+<p id="typingResult"></p>
+
+</div>
+
+</div>
+
+<script>
+
+/* OPEN TOOL */
+
+function openTool(tool){
+
+let tools=document.querySelectorAll(".tool")
+
+tools.forEach(t=>t.style.display="none")
+
+document.getElementById(tool).style.display="block"
+
+}
+
+/* JPG TO PDF */
+
+function jpgToPdf(){
+
+const file=document.getElementById("jpgFile").files[0]
+
+const reader=new FileReader()
+
+reader.onload=function(){
+
+const {jsPDF}=window.jspdf
+
+const pdf=new jsPDF()
+
+pdf.addImage(reader.result,'JPEG',10,10,180,160)
+
+pdf.save("converted.pdf")
+
+}
+
+reader.readAsDataURL(file)
+
+}
+
+/* OCR */
+
+function extractText(){
+
+const file=document.getElementById("imgText").files[0]
+
+Tesseract.recognize(file,'eng')
+.then(({data:{text}})=>{
+
+document.getElementById("ocrResult").innerText=text
+
+})
+
+}
+
+/* PDF TO TEXT */
+
+function pdfToText(){
+
+const file=document.getElementById("pdfText").files[0]
+
+const reader=new FileReader()
+
+reader.onload=function(){
+
+pdfjsLib.getDocument(new Uint8Array(reader.result)).promise.then(function(pdf){
+
+pdf.getPage(1).then(function(page){
+
+page.getTextContent().then(function(text){
+
+let result=""
+
+text.items.forEach(item=>{
+
+result+=item.str+" "
+
+})
+
+document.getElementById("pdfResult").innerText=result
+
+})
+
+})
+
+})
+
+}
+
+reader.readAsArrayBuffer(file)
+
+}
+/* PDF SIZE REDUCER */
+
+function pdfToExcel(){
+
+alert("PDF tables to Excel requires table detection library")
+
+}
+
+function showPDFTool(tool){
+
+document.querySelectorAll(".pdfSection")
+.forEach(t=>t.style.display="none")
+
+document.getElementById(tool).style.display="block"
+
+}
+
+async function compressPDF(){
+
+const file=document.getElementById("compressFile").files[0]
+
+const quality=parseFloat(document.getElementById("compressLevel").value)
+
+if(!file){
+alert("Upload PDF")
+return
+}
+
+const reader=new FileReader()
+
+reader.onload=async function(){
+
+const pdf=await pdfjsLib.getDocument(new Uint8Array(reader.result)).promise
+
+const {jsPDF}=window.jspdf
+const newPdf=new jsPDF()
+
+for(let i=1;i<=pdf.numPages;i++){
+
+const page=await pdf.getPage(i)
+
+const viewport=page.getViewport({scale:2})   // higher resolution
+
+const canvas=document.createElement("canvas")
+const ctx=canvas.getContext("2d")
+
+canvas.width=viewport.width
+canvas.height=viewport.height
+
+await page.render({
+canvasContext:ctx,
+viewport:viewport
+}).promise
+
+const img=canvas.toDataURL("image/jpeg",quality)
+
+if(i>1)newPdf.addPage()
+
+newPdf.addImage(img,"JPEG",0,0,210,297)
+
+}
+
+newPdf.save("compressed.pdf")
+
+}
+
+reader.readAsArrayBuffer(file)
+
+}
+
+async function mergePDF(){
+
+const files=document.getElementById("mergeFiles").files
+
+if(files.length<2){
+alert("Upload at least 2 PDFs")
+return
+}
+
+const {PDFDocument}=PDFLib
+
+const merged=await PDFDocument.create()
+
+for(const file of files){
+
+const bytes=await file.arrayBuffer()
+
+const pdf=await PDFDocument.load(bytes)
+
+const pages=await merged.copyPages(pdf,pdf.getPageIndices())
+
+pages.forEach(p=>merged.addPage(p))
+
+}
+
+const mergedBytes=await merged.save()
+
+const blob=new Blob([mergedBytes],{type:"application/pdf"})
+
+const link=document.createElement("a")
+
+link.href=URL.createObjectURL(blob)
+
+link.download="merged.pdf"
+
+link.click()
+
+}
+/* split pdf*/
+
+async function splitPDF(){
+
+const file=document.getElementById("splitFile").files[0]
+
+const pageNumber=parseInt(document.getElementById("splitPage").value)
+
+if(!file){
+alert("Upload PDF")
+return
+}
+
+const bytes=await file.arrayBuffer()
+
+const pdfDoc=await PDFLib.PDFDocument.load(bytes)
+
+const newPdf=await PDFLib.PDFDocument.create()
+
+const [copiedPage]=await newPdf.copyPages(pdfDoc,[pageNumber-1])
+
+newPdf.addPage(copiedPage)
+
+const pdfBytes=await newPdf.save()
+
+const blob=new Blob([pdfBytes],{type:"application/pdf"})
+
+const link=document.createElement("a")
+
+link.href=URL.createObjectURL(blob)
+
+link.download="split_page.pdf"
+
+link.click()
+
+}
+/* rotatePDF*/
+async function rotatePDF(){
+
+const file=document.getElementById("rotateFile").files[0]
+
+const angle=parseInt(document.getElementById("rotateAngle").value)
+
+if(!file){
+alert("Upload PDF")
+return
+}
+
+const bytes=await file.arrayBuffer()
+
+const pdfDoc=await PDFLib.PDFDocument.load(bytes)
+
+const pages=pdfDoc.getPages()
+
+pages.forEach(page=>{
+page.setRotation(PDFLib.degrees(angle))
+})
+
+const pdfBytes=await pdfDoc.save()
+
+const blob=new Blob([pdfBytes],{type:"application/pdf"})
+
+const link=document.createElement("a")
+
+link.href=URL.createObjectURL(blob)
+
+link.download="rotated.pdf"
+
+link.click()
+
+}
+
+/* addWatermark*/
+async function addWatermark(){
+
+const file=document.getElementById("watermarkFile").files[0]
+
+const text=document.getElementById("watermarkText").value
+
+if(!file || !text){
+alert("Upload PDF and enter watermark")
+return
+}
+
+const bytes=await file.arrayBuffer()
+
+const pdfDoc=await PDFLib.PDFDocument.load(bytes)
+
+const pages=pdfDoc.getPages()
+
+pages.forEach(page=>{
+
+const {width,height}=page.getSize()
+
+page.drawText(text,{
+x:width/3,
+y:height/2,
+size:40,
+opacity:0.3,
+rotate:PDFLib.degrees(45)
+})
+
+})
+
+const pdfBytes=await pdfDoc.save()
+
+const blob=new Blob([pdfBytes],{type:"application/pdf"})
+
+const link=document.createElement("a")
+
+link.href=URL.createObjectURL(blob)
+
+link.download="watermark.pdf"
+
+link.click()
+
+}
+/* pdf to word*/
+async function pdfToWord(){
+
+const file=document.getElementById("pdfWordFile").files[0]
+
+Tesseract.recognize(file,'eng')
+.then(({data:{text}})=>{
+
+document.getElementById("wordOutput").innerText=text
+
+})
+
+}
+
+/*pdf to excel*/
+
+async function pdfToExcel(){
+
+const file=document.getElementById("pdfExcelFile").files[0]
+
+if(!file){
+alert("Upload PDF")
+return
+}
+
+const reader=new FileReader()
+
+reader.onload=function(){
+
+pdfjsLib.getDocument(new Uint8Array(reader.result)).promise.then(async function(pdf){
+
+let rows=[]
+
+for(let i=1;i<=pdf.numPages;i++){
+
+let page=await pdf.getPage(i)
+
+let content=await page.getTextContent()
+
+let text=content.items.map(item=>item.str)
+
+rows.push(text)
+
+}
+
+const worksheet=XLSX.utils.aoa_to_sheet(rows)
+
+const workbook=XLSX.utils.book_new()
+
+XLSX.utils.book_append_sheet(workbook,worksheet,"PDF Data")
+
+XLSX.writeFile(workbook,"pdf_data.xlsx")
+
+})
+
+}
+
+reader.readAsArrayBuffer(file)
+
+}
+/* KRUTIDEV */
+
+/* ===============================
+   STABLE KRUTIDEV ENGINE (FIXED)
+=============================== */
+
+let isUpdating = false;
+
+/* ===============================
+   KRUTIDEV → UNICODE MAP (CORE)
+=============================== */
+
+const krutiMap = {
+"d~":"ज्ञ","d":"क","k":"ख","x":"ग","?k":"घ",
+"p":"च","N":"छ","t":"ज","÷":"झ",
+"T":"ट","M":"ठ","<":"ड",">":"ढ","V":"ण",
+"r":"त","F":"थ","n":"द","/k":"ध","u":"न",
+"i":"प","Q":"फ","c":"ब","H":"भ","e":"म",
+";":"य","j":"र","y":"ल","o":"व",
+"'k":"श",'"k':"ष","l":"स","g":"ह",
+
+/* MATRAS */
+"f":"ि","h":"ी","q":"ु","w":"ू",
+"s":"े","S":"ै","ks":"ो","ksS":"ौ",
+
+"~":"्"
+};
+
+/* REVERSE */
+const reverseMap = {};
+Object.keys(krutiMap).forEach(k=>{
+  reverseMap[krutiMap[k]] = k;
+});
+
+/* SORT KEYS */
+const krutiKeys = Object.keys(krutiMap).sort((a,b)=>b.length-a.length);
+const unicodeKeys = Object.keys(reverseMap).sort((a,b)=>b.length-a.length);
+
+/* ===============================
+   MATRA FIX (CRITICAL)
+=============================== */
+
+function fixMatra(text){
+  return text.replace(/([क-ह])ि/g,"ि$1");
+}
+
+function reverseMatra(text){
+  return text.replace(/ि([क-ह])/g,"$1f");
+}
+
+/* ===============================
+   FULL STRING CONVERSION
+=============================== */
+
+function krutiToUnicode(text){
+
+  krutiKeys.forEach(k=>{
+    text = text.split(k).join(krutiMap[k]);
+  });
+
+  return fixMatra(text);
+}
+
+function unicodeToKruti(text){
+
+  text = reverseMatra(text);
+
+  unicodeKeys.forEach(k=>{
+    text = text.split(k).join(reverseMap[k]);
+  });
+
+  return text;
+}
+
+/* ===============================
+   SIMPLE PHONETIC (WORKING)
+=============================== */
+
+function phonetic(text){
+
+  return text
+    .replace(/kha/g,"खा")
+    .replace(/ka/g,"क")
+    .replace(/ki/g,"कि")
+    .replace(/ku/g,"कु")
+    .replace(/ke/g,"के")
+    .replace(/ko/g,"को")
+    .replace(/la/g,"ल")
+    .replace(/na/g,"न")
+    .replace(/ma/g,"म")
+    .replace(/ra/g,"र")
+    .replace(/sa/g,"स")
+    .replace(/ha/g,"ह")
+    .replace(/a/g,"अ");
+}
+
+/* ===============================
+   LIVE EVENTS (FIXED)
+=============================== */
+
+const kBox = document.getElementById("krutidevBox");
+const uBox = document.getElementById("unicodeBox");
+
+/* KRUTIDEV BOX */
+kBox.addEventListener("input",function(){
+
+  if(isUpdating) return;
+  isUpdating = true;
+
+  let text = this.value;
+
+  // detect if English typing → phonetic
+  if(/[a-zA-Z]/.test(text)){
+    text = phonetic(text);
+  }
+
+  let unicode = krutiToUnicode(text);
+
+  uBox.value = unicode;
+
+  isUpdating = false;
+});
+
+/* UNICODE BOX */
+uBox.addEventListener("input",function(){
+
+  if(isUpdating) return;
+  isUpdating = true;
+
+  let text = this.value;
+
+  let kruti = unicodeToKruti(text);
+
+  kBox.value = kruti;
+
+  isUpdating = false;
+});/* CALCULATOR */
+
+// Existing memory variable
+let memory = 0;
+
+// Handle keyboard input
+document.addEventListener("keydown", function(event) {
+  const allowedKeys = "0123456789+-*/.%";
+
+  if (allowedKeys.includes(event.key)) {
+    appendValue(event.key);
+  } else if (event.key === "Enter") {
+    calculate();
+  } else if (event.key === "Backspace") {
+    // Remove last character
+    const calcInput = document.getElementById("calc");
+    calcInput.value = calcInput.value.slice(0, -1);
+  } else if (event.key.toLowerCase() === "c") {
+    clearCalc();
+  }
+});
+
+function appendValue(val) {
+  const calcInput = document.getElementById("calc");
+  calcInput.value += val;
+}
+
+function calculate() {
+  const calcInput = document.getElementById("calc");
+  try {
+    const result = eval(calcInput.value);
+    document.getElementById("calcResult").innerText = result;
+    calcInput.value = result;
+  } catch {
+    document.getElementById("calcResult").innerText = "Error";
+  }
+}
+
+function clearCalc() {
+  document.getElementById("calc").value = "";
+  document.getElementById("calcResult").innerText = "";
+}
+
+function percent() {
+  const calcInput = document.getElementById("calc");
+  if (calcInput.value !== "") {
+    calcInput.value = eval(calcInput.value) / 100;
+  }
+}
+
+function sqrt() {
+  const calcInput = document.getElementById("calc");
+  if (calcInput.value !== "") {
+    calcInput.value = Math.sqrt(eval(calcInput.value));
+  }
+}
+
+function power() {
+  const calcInput = document.getElementById("calc");
+  if (calcInput.value !== "") {
+    calcInput.value = Math.pow(eval(calcInput.value), 2);
+  }
+}
+
+// Memory Functions
+function memoryStore() {
+  memory += parseFloat(document.getElementById("calc").value) || 0;
+}
+
+function memorySubtract() {
+  memory -= parseFloat(document.getElementById("calc").value) || 0;
+}
+
+function memoryRecall() {
+  document.getElementById("calc").value = memory;
+}
+
+function memoryClear() {
+  memory = 0;
+}
+
+/* FEET */
+
+/* ADVANCED LENGTH CONVERTER */
+
+function convertLength(){
+
+let ft=parseFloat(document.getElementById("feetInput").value)||0
+let inch=parseFloat(document.getElementById("inchInput").value)||0
+
+let totalInches=(ft*12)+inch
+
+let meters=totalInches*0.0254
+let cm=meters*100
+let yards=totalInches/36
+
+let result=
+ft+" ft "+inch+" in = \n"+
+meters.toFixed(4)+" meters\n"+
+cm.toFixed(2)+" cm\n"+
+totalInches.toFixed(2)+" inches\n"+
+yards.toFixed(4)+" yards"
+
+document.getElementById("lengthResult").innerText=result
+
+}
+
+
+/* METER TO FEET */
+
+function meterToFeet(){
+
+let meter=parseFloat(document.getElementById("meterInput").value)
+
+if(!meter)return
+
+let totalFeet=meter*3.28084
+
+let feet=Math.floor(totalFeet)
+
+let inches=(totalFeet-feet)*12
+
+document.getElementById("lengthResult").innerText=
+meter+" meter = "+feet+" ft "+inches.toFixed(2)+" in"
+
+}
+
+
+/* COPY RESULT */
+
+function copyLength(){
+
+let text=document.getElementById("lengthResult").innerText
+
+navigator.clipboard.writeText(text)
+
+alert("Copied!")
+
+}
+
+/* AREA */
+
+/* LAND AREA CALCULATOR */
+
+function calculateLandArea(){
+
+let length=parseFloat(document.getElementById("landLength").value)
+let width=parseFloat(document.getElementById("landWidth").value)
+
+let lengthUnit=document.getElementById("landLengthUnit").value
+let widthUnit=document.getElementById("landWidthUnit").value
+
+if(isNaN(length) || isNaN(width)){
+alert("Please enter valid length and breadth")
+return
+}
+
+/* Convert to meters */
+
+function toMeter(value,unit){
+
+if(unit==="ft") return value*0.3048
+if(unit==="cm") return value/100
+return value
+
+}
+
+let lengthMeter=toMeter(length,lengthUnit)
+let widthMeter=toMeter(width,widthUnit)
+
+/* Area in square meters */
+
+let areaSqMeter=lengthMeter*widthMeter
+
+/* Convert into other units */
+
+let areaSqFeet=areaSqMeter*10.7639
+let gaj=areaSqFeet/9
+let marla=areaSqFeet/272.25
+let kanal=areaSqFeet/5445
+let acre=areaSqFeet/43560
+
+document.getElementById("landResult").innerHTML=
+
+`
+<h4>Land Area Result</h4>
+
+Square Meter : ${areaSqMeter.toFixed(2)} m² <br>
+
+Square Feet : ${areaSqFeet.toFixed(2)} ft² <br>
+
+Gaj : ${gaj.toFixed(2)} <br>
+
+Marla : ${marla.toFixed(3)} <br>
+
+Kanal : ${kanal.toFixed(4)} <br>
+
+Acre : ${acre.toFixed(4)}
+
+`
+
+}
+/* INTEREST */
+
+/* DEVELOPMENT CHARGES CALCULATOR */
+
+function calculatePropertyTax(){
+
+let type = document.getElementById("propertyTypeTax").value;
+let area = parseFloat(document.getElementById("areaInput").value) || 0;
+let unit = document.getElementById("areaUnitTax").value;
+let usage = document.getElementById("usageType").value;
+let floor = document.getElementById("floorType").value;
+let vacantType = document.getElementById("vacantType").value;
+let rebate = parseFloat(document.getElementById("rebate").value) || 0;
+let penalty = parseFloat(document.getElementById("penalty").value) || 0;
+
+if(area <= 0){
+alert("Enter valid area");
+return;
+}
+
+/* Convert sq ft → sq yd */
+let areaSqYd = (unit === "sqft") ? area / 9 : area;
+
+let rate = 0;
+let breakdown = "";
+
+/* RESIDENTIAL */
+if(type === "residential"){
+
+if(areaSqYd <= 300){
+rate = 1;
+}
+else if(areaSqYd <= 500){
+rate = 4;
+}
+else{
+rate = 6;
+}
+
+breakdown = `Residential Rate Applied: ₹${rate} per sq yd`;
+
+}
+
+/* COMMERCIAL */
+if(type === "commercial"){
+
+if(floor === "ground"){
+rate = 24;
+breakdown = "Ground Floor Shop Rate: ₹24 per sq yd";
+}
+else if(floor === "upper"){
+rate = 24 * 0.6; // 60% of ground
+breakdown = "Upper Floor Discounted Rate (60%)";
+}
+else if(floor === "office"){
+rate = 12; // per sq ft
+if(unit === "sqyd"){
+area = area * 9; // convert yd to ft
+}
+breakdown = "Office Rate: ₹12 per sq ft";
+}
+
+}
+
+/* VACANT LAND */
+if(type === "vacant"){
+
+if(vacantType === "res"){
+rate = 0.5;
+breakdown = "Vacant Residential Land Rate: ₹0.5 per sq yd";
+}
+else{
+rate = 5;
+breakdown = "Vacant Commercial Land Rate: ₹5 per sq yd";
+}
+
+}
+
+/* TAX CALCULATION */
+
+let baseTax;
+
+if(type === "commercial" && floor === "office"){
+baseTax = area * rate;
+}else{
+baseTax = areaSqYd * rate;
+}
+
+/* APPLY REBATE */
+let rebateAmount = baseTax * (rebate/100);
+
+/* APPLY PENALTY */
+let penaltyAmount = baseTax * (penalty/100);
+
+let finalTax = baseTax - rebateAmount + penaltyAmount;
+
+/* OUTPUT */
+
+document.getElementById("taxResult").innerHTML = `
+
+<h4>Property Tax Summary</h4>
+
+Area Considered: ${areaSqYd.toFixed(2)} sq yd <br>
+${breakdown} <br><br>
+
+Base Tax: ₹${baseTax.toFixed(2)} <br>
+Rebate (${rebate}%): -₹${rebateAmount.toFixed(2)} <br>
+Penalty (${penalty}%): +₹${penaltyAmount.toFixed(2)} <br><br>
+
+<strong>Total Payable Tax: ₹${finalTax.toFixed(2)}</strong>
+
+`;
+
+}/* TYPING */
+
+function checkTyping(){
+
+let original=document.getElementById("sentence").innerText
+
+let typed=document.getElementById("typingBox").value
+
+if(original==typed){
+
+document.getElementById("typingResult").innerText="Perfect Typing"
+
+}else{
+
+document.getElementById("typingResult").innerText="Mistakes Found"
+
+}
+
+}
+
+</script>
+
+</body>
+</html>z
